@@ -1,0 +1,1107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>9b4d7c2e-8f13-4a6e-b519-4c8e2a7d1f31</Id>
+  <Version>1.0.6.0</Version>
+  <ProviderName>CuongNguyen</ProviderName>
+  <DefaultLocale>vi-VN</DefaultLocale>
+  <DisplayName DefaultValue="CWordPro (Dev)"/>
+  <Description DefaultValue="CWordPro — Bộ tiện ích Microsoft Word tiếng Việt, công cụ Kutools, PDF chống copy, Mail Merge Gmail và AI."/>
+  <IconUrl DefaultValue="https://localhost:3000/assets/icons/logo-cword-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icons/logo-cword-80.png"/>
+  <SupportUrl DefaultValue="https://github.com/CuongNguyenDAU/cword-pro"/>
+  <AppDomains>
+    <AppDomain>https://localhost:3000</AppDomain>
+    <AppDomain>https://cuongnguyendau.github.io</AppDomain>
+    <AppDomain>https://generativelanguage.googleapis.com</AppDomain>
+    <AppDomain>https://api.openai.com</AppDomain>
+    <AppDomain>https://gmail.googleapis.com</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.3"/>
+      <Set Name="SharedRuntime" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <Runtimes>
+          <Runtime resid="Taskpane.Url" lifetime="long"/>
+        </Runtimes>
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          <FunctionFile resid="Taskpane.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="Tab.CWordPro">
+              <!-- 1. CWordPro -->
+              <Group id="Grp.Main">
+                <Label resid="Grp.Main.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Logo.16"/>
+                  <bt:Image size="32" resid="Icon.Logo.32"/>
+                  <bt:Image size="80" resid="Icon.Logo.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.OpenPane">
+                  <Label resid="Btn.OpenPane.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.OpenPane.Label"/>
+                    <Description resid="Btn.OpenPane.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.OpenPane.16"/>
+                    <bt:Image size="32" resid="Icon.OpenPane.32"/>
+                    <bt:Image size="80" resid="Icon.OpenPane.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>CWordPro.Taskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Settings">
+                  <Label resid="Btn.Settings.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Settings.Label"/>
+                    <Description resid="Btn.Settings.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Settings.16"/>
+                    <bt:Image size="32" resid="Icon.Settings.32"/>
+                    <bt:Image size="80" resid="Icon.Settings.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenSettings</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+
+              <!-- 2. Tiện ích Việt -->
+              <Group id="Grp.VN">
+                <Label resid="Grp.VN.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.VnCase.16"/>
+                  <bt:Image size="32" resid="Icon.VnCase.32"/>
+                  <bt:Image size="80" resid="Icon.VnCase.80"/>
+                </Icon>
+                <Control xsi:type="Menu" id="Mnu.VnCase">
+                  <Label resid="Mnu.VnCase.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.VnCase.Label"/>
+                    <Description resid="Mnu.VnCase.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.VnCase.16"/>
+                    <bt:Image size="32" resid="Icon.VnCase.32"/>
+                    <bt:Image size="80" resid="Icon.VnCase.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.CaseUpper">
+                      <Label resid="Itm.CaseUpper.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.CaseUpper.Label"/>
+                        <Description resid="Itm.CaseUpper.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdCaseUpper</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.CaseLower">
+                      <Label resid="Itm.CaseLower.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.CaseLower.Label"/>
+                        <Description resid="Itm.CaseLower.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdCaseLower</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.CaseSentence">
+                      <Label resid="Itm.CaseSentence.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.CaseSentence.Label"/>
+                        <Description resid="Itm.CaseSentence.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdCaseSentence</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.CaseTitle">
+                      <Label resid="Itm.CaseTitle.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.CaseTitle.Label"/>
+                        <Description resid="Itm.CaseTitle.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdCaseTitle</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.CaseOpen">
+                      <Label resid="Itm.CaseOpen.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.CaseOpen.Label"/>
+                        <Description resid="Itm.CaseOpen.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenVnCase</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.VnFont">
+                  <Label resid="Mnu.VnFont.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.VnFont.Label"/>
+                    <Description resid="Mnu.VnFont.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.VnFont.16"/>
+                    <bt:Image size="32" resid="Icon.VnFont.32"/>
+                    <bt:Image size="80" resid="Icon.VnFont.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.AutoToUni">
+                      <Label resid="Itm.AutoToUni.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.AutoToUni.Label"/>
+                        <Description resid="Itm.AutoToUni.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdFontAutoToUni</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.TcvnToUni">
+                      <Label resid="Itm.TcvnToUni.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.TcvnToUni.Label"/>
+                        <Description resid="Itm.TcvnToUni.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdFontTcvnToUni</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.VniToUni">
+                      <Label resid="Itm.VniToUni.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.VniToUni.Label"/>
+                        <Description resid="Itm.VniToUni.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdFontVniToUni</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.FontOpen">
+                      <Label resid="Itm.FontOpen.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.FontOpen.Label"/>
+                        <Description resid="Itm.FontOpen.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenVnFont</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.DocSo">
+                  <Label resid="Mnu.DocSo.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.DocSo.Label"/>
+                    <Description resid="Mnu.DocSo.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.VnNumber.16"/>
+                    <bt:Image size="32" resid="Icon.VnNumber.32"/>
+                    <bt:Image size="80" resid="Icon.VnNumber.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.DocSo">
+                      <Label resid="Itm.DocSo.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.DocSo.Label"/>
+                        <Description resid="Itm.DocSo.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdQuickDocSo</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.ChuSangSo">
+                      <Label resid="Itm.ChuSangSo.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.ChuSangSo.Label"/>
+                        <Description resid="Itm.ChuSangSo.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdQuickChuSangSo</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.NumOpen">
+                      <Label resid="Itm.NumOpen.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.NumOpen.Label"/>
+                        <Description resid="Itm.NumOpen.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenVnNumber</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.DateND30">
+                  <Label resid="Mnu.DateND30.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.DateND30.Label"/>
+                    <Description resid="Mnu.DateND30.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.VnDate.16"/>
+                    <bt:Image size="32" resid="Icon.VnDate.32"/>
+                    <bt:Image size="80" resid="Icon.VnDate.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.InsertDate">
+                      <Label resid="Itm.InsertDate.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.InsertDate.Label"/>
+                        <Description resid="Itm.InsertDate.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdInsertAdminDate</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.ApplyND30">
+                      <Label resid="Itm.ApplyND30.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.ApplyND30.Label"/>
+                        <Description resid="Itm.ApplyND30.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdApplyDecree30</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.QuocHieu">
+                      <Label resid="Itm.QuocHieu.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.QuocHieu.Label"/>
+                        <Description resid="Itm.QuocHieu.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdInsertQuocHieu</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.RemoveAccent">
+                      <Label resid="Itm.RemoveAccent.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.RemoveAccent.Label"/>
+                        <Description resid="Itm.RemoveAccent.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdRemoveAccents</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.ToneNew">
+                      <Label resid="Itm.ToneNew.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.ToneNew.Label"/>
+                        <Description resid="Itm.ToneNew.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdToneNew</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.SortNames">
+                      <Label resid="Itm.SortNames.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.SortNames.Label"/>
+                        <Description resid="Itm.SortNames.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdSortVnNames</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+
+              <!-- 3. Dọn dẹp & Bố cục -->
+              <Group id="Grp.Clean">
+                <Label resid="Grp.Clean.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.CleanDoc.16"/>
+                  <bt:Image size="32" resid="Icon.CleanDoc.32"/>
+                  <bt:Image size="80" resid="Icon.CleanDoc.80"/>
+                </Icon>
+                <Control xsi:type="Menu" id="Mnu.Remove">
+                  <Label resid="Mnu.Remove.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.Remove.Label"/>
+                    <Description resid="Mnu.Remove.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.CleanDoc.16"/>
+                    <bt:Image size="32" resid="Icon.CleanDoc.32"/>
+                    <bt:Image size="80" resid="Icon.CleanDoc.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.RmSpaces">
+                      <Label resid="Itm.RmSpaces.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.RmSpaces.Label"/>
+                        <Description resid="Itm.RmSpaces.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdRemoveExtraSpaces</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.RmEmptyP">
+                      <Label resid="Itm.RmEmptyP.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.RmEmptyP.Label"/>
+                        <Description resid="Itm.RmEmptyP.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdRemoveEmptyParas</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.RmSoftBr">
+                      <Label resid="Itm.RmSoftBr.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.RmSoftBr.Label"/>
+                        <Description resid="Itm.RmSoftBr.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdRemoveEmptyLineBreaks</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.RmBreaks">
+                      <Label resid="Itm.RmBreaks.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.RmBreaks.Label"/>
+                        <Description resid="Itm.RmBreaks.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdRemoveAllBreaks</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.RmIndents">
+                      <Label resid="Itm.RmIndents.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.RmIndents.Label"/>
+                        <Description resid="Itm.RmIndents.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdRemoveAllIndents</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.RmSpacing">
+                      <Label resid="Itm.RmSpacing.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.RmSpacing.Label"/>
+                        <Description resid="Itm.RmSpacing.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdClearParaSpacing</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.RmLinks">
+                      <Label resid="Itm.RmLinks.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.RmLinks.Label"/>
+                        <Description resid="Itm.RmLinks.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdRemoveHyperlinks</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.CleanOpen">
+                      <Label resid="Itm.CleanOpen.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.CleanOpen.Label"/>
+                        <Description resid="Itm.CleanOpen.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenCleanPanel</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.Table">
+                  <Label resid="Mnu.Table.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.Table.Label"/>
+                    <Description resid="Mnu.Table.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Table.16"/>
+                    <bt:Image size="32" resid="Icon.Table.32"/>
+                    <bt:Image size="80" resid="Icon.Table.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.TblBlank">
+                      <Label resid="Itm.TblBlank.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.TblBlank.Label"/>
+                        <Description resid="Itm.TblBlank.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdTableCleanBlank</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.TblDiag">
+                      <Label resid="Itm.TblDiag.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.TblDiag.Label"/>
+                        <Description resid="Itm.TblDiag.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdTableDiagonal</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.TblTrans">
+                      <Label resid="Itm.TblTrans.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.TblTrans.Label"/>
+                        <Description resid="Itm.TblTrans.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdTableTranspose</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.TblOpen">
+                      <Label resid="Itm.TblOpen.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.TblOpen.Label"/>
+                        <Description resid="Itm.TblOpen.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenTableTools</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.ImgPage">
+                  <Label resid="Mnu.ImgPage.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.ImgPage.Label"/>
+                    <Description resid="Mnu.ImgPage.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.ImgPage.16"/>
+                    <bt:Image size="32" resid="Icon.ImgPage.32"/>
+                    <bt:Image size="80" resid="Icon.ImgPage.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.ImgResize">
+                      <Label resid="Itm.ImgResize.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.ImgResize.Label"/>
+                        <Description resid="Itm.ImgResize.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenImageTools</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.RmBlankPg">
+                      <Label resid="Itm.RmBlankPg.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.RmBlankPg.Label"/>
+                        <Description resid="Itm.RmBlankPg.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdRemoveBlankPages</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Check30">
+                  <Label resid="Btn.Check30.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Check30.Label"/>
+                    <Description resid="Btn.Check30.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Check30.16"/>
+                    <bt:Image size="32" resid="Icon.Check30.32"/>
+                    <bt:Image size="80" resid="Icon.Check30.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenStandardsCheck</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+
+              <!-- 4. Chèn & Tham chiếu -->
+              <Group id="Grp.Insert">
+                <Label resid="Grp.Insert.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Insert.16"/>
+                  <bt:Image size="32" resid="Icon.Insert.32"/>
+                  <bt:Image size="80" resid="Icon.Insert.80"/>
+                </Icon>
+                <Control xsi:type="Menu" id="Mnu.Insert">
+                  <Label resid="Mnu.Insert.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.Insert.Label"/>
+                    <Description resid="Mnu.Insert.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Insert.16"/>
+                    <bt:Image size="32" resid="Icon.Insert.32"/>
+                    <bt:Image size="80" resid="Icon.Insert.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.VietQr">
+                      <Label resid="Itm.VietQr.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.VietQr.Label"/>
+                        <Description resid="Itm.VietQr.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenVietQr</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.Thousand">
+                      <Label resid="Itm.Thousand.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.Thousand.Label"/>
+                        <Description resid="Itm.Thousand.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdAddThousandSep</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.Symbol">
+                      <Label resid="Itm.Symbol.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.Symbol.Label"/>
+                        <Description resid="Itm.Symbol.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenSymbols</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.Caption">
+                  <Label resid="Mnu.Caption.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.Caption.Label"/>
+                    <Description resid="Mnu.Caption.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Caption.16"/>
+                    <bt:Image size="32" resid="Icon.Caption.32"/>
+                    <bt:Image size="80" resid="Icon.Caption.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.CapOpen">
+                      <Label resid="Itm.CapOpen.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.CapOpen.Label"/>
+                        <Description resid="Itm.CapOpen.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenCaptions</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.ErrRef">
+                      <Label resid="Itm.ErrRef.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.ErrRef.Label"/>
+                        <Description resid="Itm.ErrRef.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdCheckErrorRefs</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Button" id="Btn.NavPane">
+                  <Label resid="Btn.NavPane.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.NavPane.Label"/>
+                    <Description resid="Btn.NavPane.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Nav.16"/>
+                    <bt:Image size="32" resid="Icon.Nav.32"/>
+                    <bt:Image size="80" resid="Icon.Nav.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenNavPane</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+
+              <!-- 5. Tài liệu & Trộn thư -->
+              <Group id="Grp.DocMail">
+                <Label resid="Grp.DocMail.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Batch.16"/>
+                  <bt:Image size="32" resid="Icon.Batch.32"/>
+                  <bt:Image size="80" resid="Icon.Batch.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.BatchDoc">
+                  <Label resid="Btn.BatchDoc.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.BatchDoc.Label"/>
+                    <Description resid="Btn.BatchDoc.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Batch.16"/>
+                    <bt:Image size="32" resid="Icon.Batch.32"/>
+                    <bt:Image size="80" resid="Icon.Batch.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenDocBatch</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.PdfLock">
+                  <Label resid="Btn.PdfLock.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.PdfLock.Label"/>
+                    <Description resid="Btn.PdfLock.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.PdfLock.16"/>
+                    <bt:Image size="32" resid="Icon.PdfLock.32"/>
+                    <bt:Image size="80" resid="Icon.PdfLock.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenPdfProtect</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.MailMerge">
+                  <Label resid="Btn.MailMerge.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.MailMerge.Label"/>
+                    <Description resid="Btn.MailMerge.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Mail.16"/>
+                    <bt:Image size="32" resid="Icon.Mail.32"/>
+                    <bt:Image size="80" resid="Icon.Mail.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenMailMerge</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+
+              <!-- 6. AI & Bảo mật -->
+              <Group id="Grp.AI">
+                <Label resid="Grp.AI.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.AiWrite.16"/>
+                  <bt:Image size="32" resid="Icon.AiWrite.32"/>
+                  <bt:Image size="80" resid="Icon.AiWrite.80"/>
+                </Icon>
+                <Control xsi:type="Menu" id="Mnu.AiEdit">
+                  <Label resid="Mnu.AiEdit.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.AiEdit.Label"/>
+                    <Description resid="Mnu.AiEdit.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.AiWrite.16"/>
+                    <bt:Image size="32" resid="Icon.AiWrite.32"/>
+                    <bt:Image size="80" resid="Icon.AiWrite.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.AiPolish">
+                      <Label resid="Itm.AiPolish.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.AiPolish.Label"/>
+                        <Description resid="Itm.AiPolish.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenAiPolish</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.AiProof">
+                      <Label resid="Itm.AiProof.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.AiProof.Label"/>
+                        <Description resid="Itm.AiProof.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenAiProofread</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.AiTrans">
+                      <Label resid="Itm.AiTrans.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.AiTrans.Label"/>
+                        <Description resid="Itm.AiTrans.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenAiTranslate</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="Itm.AiLegal">
+                      <Label resid="Itm.AiLegal.Label"/>
+                      <Supertip>
+                        <Title resid="Itm.AiLegal.Label"/>
+                        <Description resid="Itm.AiLegal.Tip"/>
+                      </Supertip>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>cmdOpenAiLegal</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Redact">
+                  <Label resid="Btn.Redact.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Redact.Label"/>
+                    <Description resid="Btn.Redact.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Redact.16"/>
+                    <bt:Image size="32" resid="Icon.Redact.32"/>
+                    <bt:Image size="80" resid="Icon.Redact.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenRedaction</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+
+              <!-- 7. Hỗ trợ (Hướng dẫn, Ủng hộ, Tác giả, Cập nhật) -->
+              <Group id="Grp.Support">
+                <Label resid="Grp.Support.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Guide.16"/>
+                  <bt:Image size="32" resid="Icon.Guide.32"/>
+                  <bt:Image size="80" resid="Icon.Guide.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.Guide">
+                  <Label resid="Btn.Guide.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Guide.Label"/>
+                    <Description resid="Btn.Guide.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Guide.16"/>
+                    <bt:Image size="32" resid="Icon.Guide.32"/>
+                    <bt:Image size="80" resid="Icon.Guide.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenGuide</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Donate">
+                  <Label resid="Btn.Donate.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Donate.Label"/>
+                    <Description resid="Btn.Donate.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Donate.16"/>
+                    <bt:Image size="32" resid="Icon.Donate.32"/>
+                    <bt:Image size="80" resid="Icon.Donate.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenDonate</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Author">
+                  <Label resid="Btn.Author.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Author.Label"/>
+                    <Description resid="Btn.Author.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Author.16"/>
+                    <bt:Image size="32" resid="Icon.Author.32"/>
+                    <bt:Image size="80" resid="Icon.Author.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenAuthor</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Update">
+                  <Label resid="Btn.Update.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Update.Label"/>
+                    <Description resid="Btn.Update.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Update.16"/>
+                    <bt:Image size="32" resid="Icon.Update.32"/>
+                    <bt:Image size="80" resid="Icon.Update.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdCheckUpdate</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+
+              <Label resid="Tab.CWordPro.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.Logo.16" DefaultValue="https://localhost:3000/assets/icons/logo-cword-16.png"/>
+        <bt:Image id="Icon.Logo.32" DefaultValue="https://localhost:3000/assets/icons/logo-cword-32.png"/>
+        <bt:Image id="Icon.Logo.80" DefaultValue="https://localhost:3000/assets/icons/logo-cword-80.png"/>
+        <bt:Image id="Icon.OpenPane.16" DefaultValue="https://localhost:3000/assets/icons/open-pane-16.png"/>
+        <bt:Image id="Icon.OpenPane.32" DefaultValue="https://localhost:3000/assets/icons/open-pane-32.png"/>
+        <bt:Image id="Icon.OpenPane.80" DefaultValue="https://localhost:3000/assets/icons/open-pane-80.png"/>
+        <bt:Image id="Icon.Settings.16" DefaultValue="https://localhost:3000/assets/icons/settings-16.png"/>
+        <bt:Image id="Icon.Settings.32" DefaultValue="https://localhost:3000/assets/icons/settings-32.png"/>
+        <bt:Image id="Icon.Settings.80" DefaultValue="https://localhost:3000/assets/icons/settings-80.png"/>
+        <bt:Image id="Icon.VnCase.16" DefaultValue="https://localhost:3000/assets/icons/vn-case-16.png"/>
+        <bt:Image id="Icon.VnCase.32" DefaultValue="https://localhost:3000/assets/icons/vn-case-32.png"/>
+        <bt:Image id="Icon.VnCase.80" DefaultValue="https://localhost:3000/assets/icons/vn-case-80.png"/>
+        <bt:Image id="Icon.VnFont.16" DefaultValue="https://localhost:3000/assets/icons/vn-font-16.png"/>
+        <bt:Image id="Icon.VnFont.32" DefaultValue="https://localhost:3000/assets/icons/vn-font-32.png"/>
+        <bt:Image id="Icon.VnFont.80" DefaultValue="https://localhost:3000/assets/icons/vn-font-80.png"/>
+        <bt:Image id="Icon.VnNumber.16" DefaultValue="https://localhost:3000/assets/icons/vn-number-16.png"/>
+        <bt:Image id="Icon.VnNumber.32" DefaultValue="https://localhost:3000/assets/icons/vn-number-32.png"/>
+        <bt:Image id="Icon.VnNumber.80" DefaultValue="https://localhost:3000/assets/icons/vn-number-80.png"/>
+        <bt:Image id="Icon.VnDate.16" DefaultValue="https://localhost:3000/assets/icons/vn-date-16.png"/>
+        <bt:Image id="Icon.VnDate.32" DefaultValue="https://localhost:3000/assets/icons/vn-date-32.png"/>
+        <bt:Image id="Icon.VnDate.80" DefaultValue="https://localhost:3000/assets/icons/vn-date-80.png"/>
+        <bt:Image id="Icon.CleanDoc.16" DefaultValue="https://localhost:3000/assets/icons/clean-doc-16.png"/>
+        <bt:Image id="Icon.CleanDoc.32" DefaultValue="https://localhost:3000/assets/icons/clean-doc-32.png"/>
+        <bt:Image id="Icon.CleanDoc.80" DefaultValue="https://localhost:3000/assets/icons/clean-doc-80.png"/>
+        <bt:Image id="Icon.Table.16" DefaultValue="https://localhost:3000/assets/icons/table-tools-16.png"/>
+        <bt:Image id="Icon.Table.32" DefaultValue="https://localhost:3000/assets/icons/table-tools-32.png"/>
+        <bt:Image id="Icon.Table.80" DefaultValue="https://localhost:3000/assets/icons/table-tools-80.png"/>
+        <bt:Image id="Icon.ImgPage.16" DefaultValue="https://localhost:3000/assets/icons/image-page-16.png"/>
+        <bt:Image id="Icon.ImgPage.32" DefaultValue="https://localhost:3000/assets/icons/image-page-32.png"/>
+        <bt:Image id="Icon.ImgPage.80" DefaultValue="https://localhost:3000/assets/icons/image-page-80.png"/>
+        <bt:Image id="Icon.Check30.16" DefaultValue="https://localhost:3000/assets/icons/standards-check-16.png"/>
+        <bt:Image id="Icon.Check30.32" DefaultValue="https://localhost:3000/assets/icons/standards-check-32.png"/>
+        <bt:Image id="Icon.Check30.80" DefaultValue="https://localhost:3000/assets/icons/standards-check-80.png"/>
+        <bt:Image id="Icon.Insert.16" DefaultValue="https://localhost:3000/assets/icons/insert-quick-16.png"/>
+        <bt:Image id="Icon.Insert.32" DefaultValue="https://localhost:3000/assets/icons/insert-quick-32.png"/>
+        <bt:Image id="Icon.Insert.80" DefaultValue="https://localhost:3000/assets/icons/insert-quick-80.png"/>
+        <bt:Image id="Icon.Caption.16" DefaultValue="https://localhost:3000/assets/icons/captions-16.png"/>
+        <bt:Image id="Icon.Caption.32" DefaultValue="https://localhost:3000/assets/icons/captions-32.png"/>
+        <bt:Image id="Icon.Caption.80" DefaultValue="https://localhost:3000/assets/icons/captions-80.png"/>
+        <bt:Image id="Icon.Nav.16" DefaultValue="https://localhost:3000/assets/icons/navigation-16.png"/>
+        <bt:Image id="Icon.Nav.32" DefaultValue="https://localhost:3000/assets/icons/navigation-32.png"/>
+        <bt:Image id="Icon.Nav.80" DefaultValue="https://localhost:3000/assets/icons/navigation-80.png"/>
+        <bt:Image id="Icon.Batch.16" DefaultValue="https://localhost:3000/assets/icons/doc-batch-16.png"/>
+        <bt:Image id="Icon.Batch.32" DefaultValue="https://localhost:3000/assets/icons/doc-batch-32.png"/>
+        <bt:Image id="Icon.Batch.80" DefaultValue="https://localhost:3000/assets/icons/doc-batch-80.png"/>
+        <bt:Image id="Icon.PdfLock.16" DefaultValue="https://localhost:3000/assets/icons/pdf-lock-16.png"/>
+        <bt:Image id="Icon.PdfLock.32" DefaultValue="https://localhost:3000/assets/icons/pdf-lock-32.png"/>
+        <bt:Image id="Icon.PdfLock.80" DefaultValue="https://localhost:3000/assets/icons/pdf-lock-80.png"/>
+        <bt:Image id="Icon.Mail.16" DefaultValue="https://localhost:3000/assets/icons/mail-merge-16.png"/>
+        <bt:Image id="Icon.Mail.32" DefaultValue="https://localhost:3000/assets/icons/mail-merge-32.png"/>
+        <bt:Image id="Icon.Mail.80" DefaultValue="https://localhost:3000/assets/icons/mail-merge-80.png"/>
+        <bt:Image id="Icon.AiWrite.16" DefaultValue="https://localhost:3000/assets/icons/ai-write-16.png"/>
+        <bt:Image id="Icon.AiWrite.32" DefaultValue="https://localhost:3000/assets/icons/ai-write-32.png"/>
+        <bt:Image id="Icon.AiWrite.80" DefaultValue="https://localhost:3000/assets/icons/ai-write-80.png"/>
+        <bt:Image id="Icon.AiTrans.16" DefaultValue="https://localhost:3000/assets/icons/ai-translate-16.png"/>
+        <bt:Image id="Icon.AiTrans.32" DefaultValue="https://localhost:3000/assets/icons/ai-translate-32.png"/>
+        <bt:Image id="Icon.AiTrans.80" DefaultValue="https://localhost:3000/assets/icons/ai-translate-80.png"/>
+        <bt:Image id="Icon.Redact.16" DefaultValue="https://localhost:3000/assets/icons/security-redact-16.png"/>
+        <bt:Image id="Icon.Redact.32" DefaultValue="https://localhost:3000/assets/icons/security-redact-32.png"/>
+        <bt:Image id="Icon.Redact.80" DefaultValue="https://localhost:3000/assets/icons/security-redact-80.png"/>
+        <bt:Image id="Icon.Donate.16" DefaultValue="https://localhost:3000/assets/icons/donate-heart-16.png"/>
+        <bt:Image id="Icon.Donate.32" DefaultValue="https://localhost:3000/assets/icons/donate-heart-32.png"/>
+        <bt:Image id="Icon.Donate.80" DefaultValue="https://localhost:3000/assets/icons/donate-heart-80.png"/>
+        <bt:Image id="Icon.Guide.16" DefaultValue="https://localhost:3000/assets/icons/help-guide-16.png"/>
+        <bt:Image id="Icon.Guide.32" DefaultValue="https://localhost:3000/assets/icons/help-guide-32.png"/>
+        <bt:Image id="Icon.Guide.80" DefaultValue="https://localhost:3000/assets/icons/help-guide-80.png"/>
+        <bt:Image id="Icon.Author.16" DefaultValue="https://localhost:3000/assets/icons/author-info-16.png"/>
+        <bt:Image id="Icon.Author.32" DefaultValue="https://localhost:3000/assets/icons/author-info-32.png"/>
+        <bt:Image id="Icon.Author.80" DefaultValue="https://localhost:3000/assets/icons/author-info-80.png"/>
+        <bt:Image id="Icon.Update.16" DefaultValue="https://localhost:3000/assets/icons/update-new-16.png"/>
+        <bt:Image id="Icon.Update.32" DefaultValue="https://localhost:3000/assets/icons/update-new-32.png"/>
+        <bt:Image id="Icon.Update.80" DefaultValue="https://localhost:3000/assets/icons/update-new-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/CuongNguyenDAU/cword-pro"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="CWordPro đã sẵn sàng!"/>
+        <bt:String id="Tab.CWordPro.Label" DefaultValue="CWordPro"/>
+        <bt:String id="Grp.Main.Label" DefaultValue="CWordPro"/>
+        <bt:String id="Grp.VN.Label" DefaultValue="Tiện ích Việt"/>
+        <bt:String id="Grp.Clean.Label" DefaultValue="Dọn &amp; Bố cục"/>
+        <bt:String id="Grp.Insert.Label" DefaultValue="Chèn &amp; Tham chiếu"/>
+        <bt:String id="Grp.DocMail.Label" DefaultValue="Tài liệu &amp; Trộn thư"/>
+        <bt:String id="Grp.AI.Label" DefaultValue="AI &amp; Bảo mật"/>
+        <bt:String id="Grp.Support.Label" DefaultValue="Hỗ trợ"/>
+
+        <bt:String id="Btn.OpenPane.Label" DefaultValue="Bảng công cụ"/>
+        <bt:String id="Btn.Settings.Label" DefaultValue="Cài đặt"/>
+
+        <bt:String id="Mnu.VnCase.Label" DefaultValue="Đổi kiểu chữ"/>
+        <bt:String id="Itm.CaseUpper.Label" DefaultValue="CHỮ HOA HẾT"/>
+        <bt:String id="Itm.CaseLower.Label" DefaultValue="chữ thường hết"/>
+        <bt:String id="Itm.CaseSentence.Label" DefaultValue="Chữ hoa đầu câu"/>
+        <bt:String id="Itm.CaseTitle.Label" DefaultValue="Chữ Hoa Đầu Từ"/>
+        <bt:String id="Itm.CaseOpen.Label" DefaultValue="Tùy chọn kiểu chữ..."/>
+
+        <bt:String id="Mnu.VnFont.Label" DefaultValue="Chuyển mã Font"/>
+        <bt:String id="Itm.AutoToUni.Label" DefaultValue="Tự động → Unicode"/>
+        <bt:String id="Itm.TcvnToUni.Label" DefaultValue="TCVN3 (.VnTime) → Unicode"/>
+        <bt:String id="Itm.VniToUni.Label" DefaultValue="VNI → Unicode"/>
+        <bt:String id="Itm.FontOpen.Label" DefaultValue="Bảng chuyển mã đầy đủ..."/>
+
+        <bt:String id="Mnu.DocSo.Label" DefaultValue="Số ⇄ Chữ"/>
+        <bt:String id="Itm.DocSo.Label" DefaultValue="Đọc số → Chữ (VND)"/>
+        <bt:String id="Itm.ChuSangSo.Label" DefaultValue="Đổi chữ → Số"/>
+        <bt:String id="Itm.NumOpen.Label" DefaultValue="Mở bảng Số ⇄ Chữ..."/>
+        <bt:String id="Mnu.DateND30.Label" DefaultValue="Ngày &amp; NĐ 30"/>
+        <bt:String id="Itm.InsertDate.Label" DefaultValue="Chèn ngày hành chính"/>
+        <bt:String id="Itm.ApplyND30.Label" DefaultValue="Chuẩn hóa NĐ 30/2020"/>
+        <bt:String id="Itm.QuocHieu.Label" DefaultValue="Chèn Quốc hiệu Tiêu ngữ"/>
+        <bt:String id="Itm.RemoveAccent.Label" DefaultValue="Xóa dấu tiếng Việt"/>
+        <bt:String id="Itm.ToneNew.Label" DefaultValue="Chuẩn dấu mới (òa/úy)"/>
+        <bt:String id="Itm.SortNames.Label" DefaultValue="Sắp xếp họ tên A-Z"/>
+
+        <bt:String id="Mnu.Remove.Label" DefaultValue="Dọn dẹp"/>
+        <bt:String id="Itm.RmSpaces.Label" DefaultValue="Xóa khoảng trắng thừa"/>
+        <bt:String id="Itm.RmEmptyP.Label" DefaultValue="Xóa đoạn trống"/>
+        <bt:String id="Itm.RmSoftBr.Label" DefaultValue="Xóa dòng mềm trống"/>
+        <bt:String id="Itm.RmBreaks.Label" DefaultValue="Xóa ngắt trang/section"/>
+        <bt:String id="Itm.RmIndents.Label" DefaultValue="Xóa tất cả thụt lề"/>
+        <bt:String id="Itm.RmSpacing.Label" DefaultValue="Xóa giãn đoạn thừa"/>
+        <bt:String id="Itm.RmLinks.Label" DefaultValue="Xóa Hyperlink giữ chữ"/>
+        <bt:String id="Itm.CleanOpen.Label" DefaultValue="Tất cả công cụ dọn dẹp..."/>
+
+        <bt:String id="Mnu.Table.Label" DefaultValue="Bảng biểu"/>
+        <bt:String id="Itm.TblBlank.Label" DefaultValue="Xóa dòng/cột trống"/>
+        <bt:String id="Itm.TblDiag.Label" DefaultValue="Kẻ ô chéo đầu bảng"/>
+        <bt:String id="Itm.TblTrans.Label" DefaultValue="Xoay bảng (Transpose)"/>
+        <bt:String id="Itm.TblOpen.Label" DefaultValue="Công cụ bảng nâng cao..."/>
+
+        <bt:String id="Mnu.ImgPage.Label" DefaultValue="Ảnh &amp; Trang"/>
+        <bt:String id="Itm.ImgResize.Label" DefaultValue="Resize ảnh hàng loạt"/>
+        <bt:String id="Itm.RmBlankPg.Label" DefaultValue="Xóa trang trống"/>
+        <bt:String id="Btn.Check30.Label" DefaultValue="Soát 30 chuẩn"/>
+
+        <bt:String id="Mnu.Insert.Label" DefaultValue="Chèn nhanh"/>
+        <bt:String id="Itm.VietQr.Label" DefaultValue="Tạo VietQR / QR / Barcode"/>
+        <bt:String id="Itm.Thousand.Label" DefaultValue="Thêm dấu phân cách nghìn"/>
+        <bt:String id="Itm.Symbol.Label" DefaultValue="Ký hiệu, Checkbox &amp; AutoText"/>
+
+        <bt:String id="Mnu.Caption.Label" DefaultValue="Caption &amp; Ref"/>
+        <bt:String id="Itm.CapOpen.Label" DefaultValue="Quản lý Caption"/>
+        <bt:String id="Itm.ErrRef.Label" DefaultValue="Tìm lỗi Reference"/>
+        <bt:String id="Btn.NavPane.Label" DefaultValue="Điều hướng"/>
+
+        <bt:String id="Btn.BatchDoc.Label" DefaultValue="Tách/Gộp/Đa file"/>
+        <bt:String id="Btn.PdfLock.Label" DefaultValue="PDF chống Copy"/>
+        <bt:String id="Btn.MailMerge.Label" DefaultValue="Mail Merge Gmail"/>
+
+        <bt:String id="Mnu.AiEdit.Label" DefaultValue="Trợ lý AI"/>
+        <bt:String id="Itm.AiPolish.Label" DefaultValue="Viết lại giữ định dạng"/>
+        <bt:String id="Itm.AiProof.Label" DefaultValue="Soát lỗi chính tả &amp; câu"/>
+        <bt:String id="Itm.AiTrans.Label" DefaultValue="Dịch giữ bố cục"/>
+        <bt:String id="Itm.AiLegal.Label" DefaultValue="Rà soát hợp đồng &amp; Thuật ngữ"/>
+        <bt:String id="Btn.Redact.Label" DefaultValue="Che dữ liệu"/>
+
+        <bt:String id="Btn.Guide.Label" DefaultValue="Hướng dẫn"/>
+        <bt:String id="Btn.Donate.Label" DefaultValue="Ủng hộ"/>
+        <bt:String id="Btn.Author.Label" DefaultValue="Tác giả"/>
+        <bt:String id="Btn.Update.Label" DefaultValue="Cập nhật"/>
+      </bt:ShortStrings>
+
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Chuyển tới tab CWordPro trên Ribbon để dùng 100+ công cụ Word tiếng Việt, PDF chống copy, Mail Merge Gmail và AI."/>
+        <bt:String id="Btn.OpenPane.Tip" DefaultValue="Mở hoặc ẩn bảng điều khiển CWordPro (Ctrl+Alt+K)."/>
+        <bt:String id="Btn.Settings.Tip" DefaultValue="Thiết lập địa danh, phím tắt, kết nối CWordPro-Helper và AI."/>
+
+        <bt:String id="Mnu.VnCase.Tip" DefaultValue="Đổi kiểu chữ Hoa/Thường tiếng Việt giữ nguyên định dạng (Ctrl+Alt+U)."/>
+        <bt:String id="Itm.CaseUpper.Tip" DefaultValue="Chuyển toàn bộ vùng chọn hoặc tài liệu thành CHỮ HOA HẾT."/>
+        <bt:String id="Itm.CaseLower.Tip" DefaultValue="Chuyển thành chữ thường hết giữ nguyên định dạng."/>
+        <bt:String id="Itm.CaseSentence.Tip" DefaultValue="Viết hoa chữ cái đầu mỗi câu."/>
+        <bt:String id="Itm.CaseTitle.Tip" DefaultValue="Viết Hoa Chữ Cái Đầu Mỗi Từ."/>
+        <bt:String id="Itm.CaseOpen.Tip" DefaultValue="Mở hộp thoại tùy chọn đổi kiểu chữ."/>
+
+        <bt:String id="Mnu.VnFont.Tip" DefaultValue="Chuyển mã font TCVN3, VNI, VietWare, Bách Khoa ↔ Unicode (Ctrl+Alt+C)."/>
+        <bt:String id="Itm.AutoToUni.Tip" DefaultValue="Tự động nhận diện TCVN3/VNI/VietWare và chuyển sang Unicode."/>
+        <bt:String id="Itm.TcvnToUni.Tip" DefaultValue="Chuyển từ bảng mã TCVN3 (.VnTime) sang Unicode."/>
+        <bt:String id="Itm.VniToUni.Tip" DefaultValue="Chuyển từ bảng mã VNI sang Unicode."/>
+        <bt:String id="Itm.FontOpen.Tip" DefaultValue="Mở công cụ chuyển mã font 2 chiều đầy đủ."/>
+
+        <bt:String id="Mnu.DocSo.Tip" DefaultValue="Đọc số thành chữ VND/USD/EUR và chuyển ngược chữ số sang chữ số 2 chiều (Ctrl+Alt+D)."/>
+        <bt:String id="Itm.DocSo.Tip" DefaultValue="Đọc con số đang bôi đen thành chữ tiếng Việt VND (Ctrl+Alt+D)."/>
+        <bt:String id="Itm.ChuSangSo.Tip" DefaultValue="Chuyển đoạn chữ số đang bôi đen (tiếng Việt/Anh) thành con số."/>
+        <bt:String id="Itm.NumOpen.Tip" DefaultValue="Mở bảng chuyển đổi 2 chiều Số ⇄ Chữ đầy đủ tùy chọn."/>
+        <bt:String id="Mnu.DateND30.Tip" DefaultValue="Chèn ngày hành chính, chuẩn hóa thể thức Nghị định 30/2020/NĐ-CP và xử lý tiếng Việt."/>
+        <bt:String id="Itm.InsertDate.Tip" DefaultValue="Chèn ngày tháng theo địa danh mặc định (Ctrl+Alt+N)."/>
+        <bt:String id="Itm.ApplyND30.Tip" DefaultValue="Căn lề A4 (2-2-3-1.5cm), font Times New Roman 13-14pt chuẩn NĐ 30/2020."/>
+        <bt:String id="Itm.QuocHieu.Tip" DefaultValue="Chèn bảng Quốc hiệu - Tiêu ngữ và số ký hiệu văn bản hành chính."/>
+        <bt:String id="Itm.RemoveAccent.Tip" DefaultValue="Loại bỏ toàn bộ dấu thanh tiếng Việt giữ nguyên định dạng."/>
+        <bt:String id="Itm.ToneNew.Tip" DefaultValue="Chuẩn hóa vị trí dấu thanh kiểu mới (hòa, thúy) trong toàn tài liệu."/>
+        <bt:String id="Itm.SortNames.Tip" DefaultValue="Sắp xếp các dòng họ tên tiếng Việt theo Tên trước, Họ sau chuẩn bảng chữ cái VN."/>
+
+        <bt:String id="Mnu.Remove.Tip" DefaultValue="Bộ 25+ lệnh dọn dẹp nhanh khoảng trắng, đoạn trống, ngắt trang, thụt lề, hyperlink."/>
+        <bt:String id="Itm.RmSpaces.Tip" DefaultValue="Xóa khoảng trắng thừa giữa các từ và trước dấu câu."/>
+        <bt:String id="Itm.RmEmptyP.Tip" DefaultValue="Xóa toàn bộ các đoạn văn bản trống (Enter thừa)."/>
+        <bt:String id="Itm.RmSoftBr.Tip" DefaultValue="Xóa các dòng xuống hàng mềm trống (Shift+Enter)."/>
+        <bt:String id="Itm.RmBreaks.Tip" DefaultValue="Xóa ngắt trang, ngắt cột và ngắt section."/>
+        <bt:String id="Itm.RmIndents.Tip" DefaultValue="Xóa sạch thụt lề Space/Tab/First-line/Left/Right."/>
+        <bt:String id="Itm.RmSpacing.Tip" DefaultValue="Đưa khoảng cách trước và sau đoạn về 0."/>
+        <bt:String id="Itm.RmLinks.Tip" DefaultValue="Xóa liên kết Hyperlink nhưng giữ nguyên chữ."/>
+        <bt:String id="Itm.CleanOpen.Tip" DefaultValue="Mở đầy đủ các công cụ Dọn dẹp &amp; Chuyển đổi."/>
+
+        <bt:String id="Mnu.Table.Tip" DefaultValue="Xử lý bảng thông minh: xóa dòng/cột trống, kẻ ô chéo, xoay bảng."/>
+        <bt:String id="Itm.TblBlank.Tip" DefaultValue="Xóa các hàng và cột trống trong bảng đang chọn hoặc toàn tài liệu."/>
+        <bt:String id="Itm.TblDiag.Tip" DefaultValue="Kẻ đường chéo chia đôi ô góc trên trái của bảng."/>
+        <bt:String id="Itm.TblTrans.Tip" DefaultValue="Đảo hàng thành cột và cột thành hàng cho bảng đang chọn."/>
+        <bt:String id="Itm.TblOpen.Tip" DefaultValue="Mở bảng điều khiển xử lý bảng biểu."/>
+
+        <bt:String id="Mnu.ImgPage.Tip" DefaultValue="Resize ảnh hàng loạt, chèn nhiều ảnh kèm chú thích và xử lý trang."/>
+        <bt:String id="Itm.ImgResize.Tip" DefaultValue="Thay đổi kích thước đồng loạt tất cả hình ảnh trong tài liệu."/>
+        <bt:String id="Itm.RmBlankPg.Tip" DefaultValue="Quét và xóa các trang trống thừa cuối/giữa tài liệu."/>
+        <bt:String id="Btn.Check30.Tip" DefaultValue="Kiểm tra toàn tài liệu theo 30 quy tắc chuẩn trình bày và sửa 1-click."/>
+
+        <bt:String id="Mnu.Insert.Tip" DefaultValue="Chèn VietQR, QR Code, Barcode, dấu phân cách nghìn, ký hiệu và AutoText."/>
+        <bt:String id="Itm.VietQr.Tip" DefaultValue="Tạo mã QR chuyển khoản VietQR, QR liên kết hoặc Barcode chèn vào Word."/>
+        <bt:String id="Itm.Thousand.Tip" DefaultValue="Tự động thêm dấu phân cách hàng nghìn cho các con số."/>
+        <bt:String id="Itm.Symbol.Tip" DefaultValue="Mở kho AutoText OOXML, Checkbox và Ký hiệu/Emoji."/>
+
+        <bt:String id="Mnu.Caption.Tip" DefaultValue="Quản lý Caption Hình/Bảng, làm mới đánh số và sửa lỗi Cross-Reference."/>
+        <bt:String id="Itm.CapOpen.Tip" DefaultValue="Mở bảng quản lý và đánh Caption hàng loạt."/>
+        <bt:String id="Itm.ErrRef.Tip" DefaultValue="Quét và xử lý các lỗi Error! Reference source not found."/>
+        <bt:String id="Btn.NavPane.Tip" DefaultValue="Liệt kê và nhảy nhanh tới Heading, Bảng, Ảnh, Link, Bookmark, Comment."/>
+
+        <bt:String id="Btn.BatchDoc.Tip" DefaultValue="Tách file, gộp nhiều file DOCX, tìm &amp; thay thế hàng loạt và Snapshot."/>
+        <bt:String id="Btn.PdfLock.Tip" DefaultValue="Xuất PDF chống copy 2 lớp (khóa quyền AES-256 &amp; đóng dấu ảnh chống copy tuyệt đối)."/>
+        <bt:String id="Btn.MailMerge.Tip" DefaultValue="Trộn thư từ file Excel, chọn người gửi Gmail, gửi kèm file và báo tiến độ trực tiếp."/>
+
+        <bt:String id="Mnu.AiEdit.Tip" DefaultValue="Trợ lý AI hỗ trợ antigravity-cli &amp; BYOK: viết lại giữ định dạng, soát lỗi, dịch, pháp lý."/>
+        <bt:String id="Itm.AiPolish.Tip" DefaultValue="Trau chuốt văn phong AI nhưng giữ nguyên định dạng đậm/nghiêng/màu sắc."/>
+        <bt:String id="Itm.AiProof.Tip" DefaultValue="Kiểm tra lỗi chính tả, ngữ pháp và đề xuất chỉnh sửa."/>
+        <bt:String id="Itm.AiTrans.Tip" DefaultValue="Dịch đoạn văn hoặc tài liệu đa ngôn ngữ giữ nguyên cấu trúc."/>
+        <bt:String id="Itm.AiLegal.Tip" DefaultValue="Rà soát rủi ro hợp đồng và thống nhất thuật ngữ."/>
+        <bt:String id="Btn.Redact.Tip" DefaultValue="Phát hiện và che vĩnh viễn dữ liệu nhạy cảm (CCCD, SĐT, Email, Số TK)."/>
+
+        <bt:String id="Btn.Guide.Tip" DefaultValue="Hướng dẫn nhanh và phím tắt CWordPro."/>
+        <bt:String id="Btn.Donate.Tip" DefaultValue="Ủng hộ tác giả qua VietQR."/>
+        <bt:String id="Btn.Author.Tip" DefaultValue="CuongNguyen (phucuongqn@gmail.com)."/>
+        <bt:String id="Btn.Update.Tip" DefaultValue="Kiểm tra và cập nhật chức năng mới."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+
+  <ExtendedOverrides Url="https://localhost:3000/shortcuts.json"/>
+</OfficeApp>

@@ -1,0 +1,66 @@
+{
+  "actions": [
+    {
+      "id": "cmdOpenVnCase",
+      "type": "ExecuteFunction",
+      "name": "Mở Đổi kiểu chữ (Uni Change Case)"
+    },
+    {
+      "id": "cmdOpenVnFont",
+      "type": "ExecuteFunction",
+      "name": "Mở Chuyển mã Font tiếng Việt"
+    },
+    {
+      "id": "cmdQuickDocSo",
+      "type": "ExecuteFunction",
+      "name": "Đọc số thành chữ VND"
+    },
+    {
+      "id": "cmdInsertAdminDate",
+      "type": "ExecuteFunction",
+      "name": "Chèn ngày tháng hành chính"
+    },
+    {
+      "id": "cmdOpenTaskpane",
+      "type": "ExecuteFunction",
+      "name": "Mở CWordPro & Tìm lệnh nhanh"
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "cmdOpenVnCase",
+      "key": {
+        "default": "Ctrl+Alt+U",
+        "mac": "Command+Option+U"
+      }
+    },
+    {
+      "action": "cmdOpenVnFont",
+      "key": {
+        "default": "Ctrl+Alt+C",
+        "mac": "Command+Option+C"
+      }
+    },
+    {
+      "action": "cmdQuickDocSo",
+      "key": {
+        "default": "Ctrl+Alt+D",
+        "mac": "Command+Option+D"
+      }
+    },
+    {
+      "action": "cmdInsertAdminDate",
+      "key": {
+        "default": "Ctrl+Alt+N",
+        "mac": "Command+Option+N"
+      }
+    },
+    {
+      "action": "cmdOpenTaskpane",
+      "key": {
+        "default": "Ctrl+Alt+K",
+        "mac": "Command+Option+K"
+      }
+    }
+  ]
+}

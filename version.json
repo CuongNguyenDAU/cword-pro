@@ -1,0 +1,19 @@
+{
+  "version": "1.0.6",
+  "minManifestVersion": "1.0.6.0",
+  "buildDate": "2026-12-05",
+  "releaseNotesUrl": "https://github.com/CuongNguyenDAU/cword-pro/releases",
+  "setupExeUrl": "https://cuongnguyendau.github.io/cword-pro/CWordPro-Setup.exe",
+  "changelog": {
+    "vi": [
+      "Đồng bộ kiến trúc cài đặt Inno Setup 6 (runasoriginaluser) giống CExcel Pro: chạy CWordPro-Helper dưới đúng quyền user Windows, tránh lỗi lệch quyền UAC.",
+      "CWordPro-Helper tự động bảo vệ & khôi phục khóa WEF\\TrustedCatalogs và WEF\\Developer mỗi 30 giây (thay vì 5 phút), hỗ trợ --setup / --repair.",
+      "Giữ nguyên Word.RibbonCache khi cài đè nâng cấp để không bị mất cấu hình ghim tab SHARED FOLDER."
+    ],
+    "en": [
+      "Switched installer to Inno Setup 6 (runasoriginaluser) matching CExcel Pro for reliable per-user HKCU activation.",
+      "CWordPro-Helper checks and repairs WEF\\TrustedCatalogs and WEF\\Developer every 30 seconds with --setup / --repair CLI modes.",
+      "Preserves Word.RibbonCache on upgrades so pinned SHARED FOLDER ribbon tab persists."
+    ]
+  }
+}
